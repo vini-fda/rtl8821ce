@@ -54,7 +54,11 @@
 #include <linux/kthread.h>
 #include <linux/list.h>
 #include <linux/vmalloc.h>
-
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 16, 0)
+   #include <linux/timer.h>
+   #include <linux/container_of.h>
+   #define from_timer(var, callback_timer, timer_field) timer_container_of(var, callback_timer, timer_field)
+#endif
 #if (LINUX_VERSION_CODE <= KERNEL_VERSION(2, 5, 41))
 	#include <linux/tqueue.h>
 #endif
